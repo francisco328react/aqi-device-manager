@@ -1,73 +1,140 @@
-# React + TypeScript + Vite
+# 📊 Devices Dashboard – Front-end
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend desenvolvido em **React + TypeScript**, focado em **qualidade de código, UX e boas práticas**, criado como projeto de portfólio para vagas de **Desenvolvedor Júnior / Pleno**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tecnologias Utilizadas
 
-## React Compiler
+* **React**
+* **TypeScript**
+* **Vite**
+* **Tailwind CSS**
+* **React Hook Form**
+* **Zod**
+* **Axios**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Funcionalidades
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🔐 Autenticação
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* Login de usuário
+* Proteção de rotas
+* Persistência de sessão
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 📦 Gestão de Dispositivos (CRUD)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* Listagem de dispositivos
+* Cadastro de novo dispositivo
+* Edição de dispositivo
+* Exclusão com confirmação
+
+### 🧠 Experiência do Usuário (UX)
+
+* Loading Skeleton na tabela
+* Empty State quando não há dados
+* Modal reutilizável
+* Toast para feedback de ações
+
+### ✅ Validações
+
+* Validação de formulários com **Zod + React Hook Form**
+* Exibição de erros por campo (inclusive erros vindos da API)
+
+### ♿ Acessibilidade
+
+* Navegação por teclado
+* Foco visível
+* Uso de atributos ARIA
+* Modais acessíveis
+
+---
+
+## 🧩 Arquitetura do Projeto
+
+```
+src/
+ ├─ components/
+ │   ├─ Button/
+ │   ├─ Input/
+ │   ├─ Modal/
+ │   ├─ Toast/
+ │   ├─ ConfirmModal/
+ │   ├─ TableSkeleton/
+ │   └─ EmptyState/
+ ├─ pages/
+ │   ├─ Login/
+ │   ├─ Dashboard/
+ │   └─ Devices/
+ ├─ services/
+ │   ├─ api.ts
+ │   └─ deviceService.ts
+ ├─ routes/
+ ├─ contexts/
+ └─ App.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## ▶️ Como rodar o projeto
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1️⃣ Clonar o repositório
+
+```bash
+git clone <url-do-repositorio>
+cd frontend
 ```
+
+### 2️⃣ Instalar dependências
+
+```bash
+npm install
+```
+
+### 3️⃣ Rodar em ambiente de desenvolvimento
+
+```bash
+npm run dev
+```
+
+A aplicação estará disponível em:
+
+```
+http://localhost:5173
+```
+
+---
+
+## 🔌 Integração com Backend
+
+Atualmente o projeto utiliza uma **API fake** para desenvolvimento.
+
+O backend real será desenvolvido em:
+
+* Node.js
+* Express
+* Prisma
+* PostgreSQL
+* JWT
+
+---
+
+## 📌 Próximos Passos
+
+* Integração completa com backend real
+* Autenticação JWT
+* Paginação na listagem de dispositivos
+* Testes automatizados
+
+---
+
+## 👨‍💻 Autor
+
+**Francisco Severiano da Silveira Neto**
+Desenvolvedor de Software
+
+---
+
+> Projeto desenvolvido com foco em boas práticas, organização e experiência do usuário, simulando um cenário real de aplicação corporativa.
