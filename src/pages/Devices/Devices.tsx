@@ -1,15 +1,14 @@
 import { Toast } from "../../components/Toast/Toast";
 import { useState, useEffect } from "react";
 import { Button } from "../../components/Button/Button";
-// import { Input } from "../../components/Input/Input";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import {
   getDevices,
   createDevice,
-  updateDevice,
   deleteDevice,
+  updateDevice,
 } from "../../services/deviceService/deviceService";
 import { Modal } from "../../components/Modal/Modal";
 import { DeviceForm } from "../../components/DeviceForm/DeviceForm";
@@ -46,8 +45,6 @@ type ToastState = {
 
 export function Devices() {
   const {
-    // register,
-    // handleSubmit,
     reset,
     setError,
   } = useForm<DeviceFormData>({
@@ -72,6 +69,8 @@ export function Devices() {
         setDevices(data);
       } catch {
         setToast({ message: "Erro ao carregar dispositivos", type: "error" });
+      } finally {
+        setLoadingTable(false);
       }
     }
 
@@ -91,29 +90,16 @@ export function Devices() {
     setIsFormOpen(true);
   };
 
-  // const handleDelete = async (id: string) => {
-  //   try {
-  //     await deleteDevice(Number(id));
-  //     setDevices((prev) => prev.filter((d) => d.id !== id));
-  //     setToast({ message: "Dispositivo removido com sucesso!", type: "success" });
-  //   } catch {
-  //     setToast({ message: "Erro ao excluir dispositivo", type: "error" });
-  //   }
-  // };
-
   const onSubmit = async (data: DeviceFormData) => {
     try {
       setLoading(true);
 
       if (editingDevice) {
-        const updatedFromApi = await updateDevice(
-          Number(editingDevice.id),
-          data
-        );
+        const updatedFromApi = await updateDevice(editingDevice.id, data);
 
         const updatedDevice: Device = {
           ...updatedFromApi,
-          id: String(updatedFromApi.id),
+          id: updatedFromApi.id,
         };
 
         setDevices((prev) =>
@@ -126,13 +112,7 @@ export function Devices() {
         });
       } else {
         const createdFromApi = await createDevice(data);
-
-        const createdDevice: Device = {
-          ...createdFromApi,
-          id: String(createdFromApi.id),
-        };
-
-        setDevices((prev) => [...prev, createdDevice]);
+        setDevices(prev => [...prev, createdFromApi]);
 
         setToast({
           message: "Dispositivo criado com sucesso!",
@@ -141,6 +121,7 @@ export function Devices() {
       }
 
       setIsFormOpen(false);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       const apiErros = error?.response?.data?.errors;;
 

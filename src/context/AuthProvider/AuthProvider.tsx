@@ -1,36 +1,47 @@
 import { useState } from "react";
+import { api } from "../../services/api";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../AuthContext/AuthContext";
 import type { User } from "../AuthContext/AuthContext";
 
 interface AuthProviderProps {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const [user, setUser] = useState<User | null>(() => {
-        const stored = localStorage.getItem("user");
-        return stored ? JSON.parse(stored) : null;
-    });
+  const [user, setUser] = useState<User | null>(() => {
+    const stored = localStorage.getItem("user");
+    return stored ? JSON.parse(stored) : null;
+  });
 
-    const login = (email: string) => {
-        const fakeUser = { name: "Francisco", email };
-        setUser(fakeUser);
-        localStorage.setItem("user", JSON.stringify(fakeUser));
-        navigate("/");
-    };
+  const [token, setToken] = useState<string | null>(() => {
+    return localStorage.getItem("token");
+  });
 
-    const logout = () => {
-        setUser(null);
-        localStorage.removeItem("user");
-        navigate("/login");
-    };
+  async function login(email: string, password: string) {
+    const { data } = await api.post("/auth/login", { email, password });
 
-    return (
-        <AuthContext.Provider value={{ user, login, logout }}>
-            {children}
-        </AuthContext.Provider>
-    );
+    setUser(data.user);
+    setToken(data.token);
+
+    localStorage.setItem("user", JSON.stringify(data.user));
+    localStorage.setItem("token", data.token);
+
+    navigate("/");
+  }
+
+  function logout() {
+    setUser(null);
+    setToken(null);
+    localStorage.clear();
+    navigate("/login");
+  }
+
+  return (
+    <AuthContext.Provider value={{ user, token, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }

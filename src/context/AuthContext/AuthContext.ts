@@ -1,13 +1,15 @@
 import { createContext } from "react";
 
 export interface User {
+    id: number;
     name: string;
     email: string;
 }
 
 export interface AuthContextProps {
     user: User | null;
-    login: (email: string) => void;
+    token: string | null;
+    login: (email: string, password: string) => Promise<void>;
     logout: () => void;
 }
 

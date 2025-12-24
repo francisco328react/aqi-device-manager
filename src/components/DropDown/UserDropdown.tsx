@@ -49,18 +49,6 @@ export function UserDropdown() {
       {open && (
         <div className="absolute right-0 mt-2 w-56 origin-top-right rounded-md bg-gray-800 shadow-lg outline outline-1 outline-white/10 z-50">
           <div className="py-1">
-            <button className="block w-full px-4 py-2 text-left text-sm text-gray-300 hover:bg-white/5 hover:text-white cursor-pointer">
-              Configurações da Conta
-            </button>
-
-            <button className="block w-full px-4 py-2 text-left text-sm text-gray-300 hover:bg-white/5 hover:text-white cursor-pointer">
-              Suporte
-            </button>
-
-            <button className="block w-full px-4 py-2 text-left text-sm text-gray-300 hover:bg-white/5 hover:text-white cursor-pointer">
-              Licença
-            </button>
-
             <button
               onClick={logout}
               className="block w-full px-4 py-2 text-left text-sm text-gray-300 hover:bg-white/5 hover:text-white cursor-pointer"

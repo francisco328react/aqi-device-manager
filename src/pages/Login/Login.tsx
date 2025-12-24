@@ -13,7 +13,7 @@ export function Login() {
         e.preventDefault()
         console.log("Login enviado:", { email, password })
 
-        login(email)
+        login(email, password)
     }
 
     return (
